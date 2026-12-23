@@ -7,8 +7,8 @@ function Zeichne_Blink (x: number, y: number, pulse: number, period: number) {
     }
 }
 function MissionDive () {
-    POS_BUG = SET_BUG
-    POS_HECK = SET_HECK
+    POS_BUG = POS_BUG - POS_BUG / 128 + SET_BUG / 128
+    POS_HECK = POS_HECK - POS_HECK / 128 + SET_HECK / 128
     sende_Wertepaar_MissionDive("POS_BUG", POS_BUG)
     sende_Wertepaar_MissionDive("POS_HECK", POS_HECK)
     basic.pause(10)
@@ -32,135 +32,17 @@ function SHOW_AIR_LEVEL_Helligkeit (row: number, num: number, Helligkeit: number
     }
 }
 function MissionDive_streamSerial () {
-    let SET_ANGLE = 0
-    let SET_AIR_LEVEL = 0
-    let SET_CHANGE_AIR_LEVEL = 0
     let clear = pins.createBuffer(7)
-// Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    clear[0] = 27
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
+clear[0] = 27
     clear[1] = 91
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
-    // 2
     clear[2] = 50
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
-    // J
     clear[3] = 74
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
-    // Escape
     clear[4] = 27
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
-    // [
     clear[5] = 91
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
-    // H
     clear[6] = 72
     serial.writeBuffer(clear)
     serial.writeValue("POS_BUG", POS_BUG)
     serial.writeValue("POS_HECK", POS_HECK)
-    serial.writeValue("SET_Change_AIR_LEVEL", SET_CHANGE_AIR_LEVEL)
-    serial.writeValue("SET_AIR_LEVEL", SET_AIR_LEVEL)
-    serial.writeValue("SET_ANGLE", SET_ANGLE)
     serial.writeValue("SET_BUG", SET_BUG)
     serial.writeValue("SET_HECK", SET_HECK)
     basic.pause(1000)
@@ -177,18 +59,8 @@ let SET_HECK = 0
 let POS_HECK = 0
 let SET_BUG = 0
 let POS_BUG = 0
-let DEBUG = false
 radio.setGroup(211)
 basic.showIcon(IconNames.Happy)
-basic.pause(1000)
-if (input.buttonIsPressed(Button.AB)) {
-    DEBUG = true
-    basic.showIcon(IconNames.No)
-} else {
-    DEBUG = false
-    basic.showIcon(IconNames.Yes)
-}
-basic.pause(1000)
 serial.redirectToUSB()
 serial.setBaudRate(BaudRate.BaudRate19200)
 serial.setTxBufferSize(128)
