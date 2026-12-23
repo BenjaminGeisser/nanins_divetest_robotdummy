@@ -60,7 +60,13 @@ let POS_HECK = 0
 let SET_BUG = 0
 let POS_BUG = 0
 radio.setGroup(211)
-basic.showIcon(IconNames.Happy)
+basic.showLeds(`
+    . . . . .
+    . # # . #
+    # # # # .
+    . # # . #
+    . . . . .
+    `)
 serial.redirectToUSB()
 serial.setBaudRate(BaudRate.BaudRate19200)
 serial.setTxBufferSize(128)
